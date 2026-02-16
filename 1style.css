@@ -1,0 +1,324 @@
+html {
+  background-color: #fff;
+  color: var(--gray-20);
+  overflow-y: scroll;
+  min-height: 100%;
+  font-family: var(--font-family);
+}
+
+html,
+details * {
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  font-size: 100%;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+
+p,
+details {
+  max-width: 72ch;
+}
+
+a {
+  color: var(--blue-link);
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--gray-20);
+  text-decoration-color: var(--gray-60);
+}
+
+thead {
+  vertical-align: bottom;
+}
+
+tbody,
+tfoot {
+  vertical-align: top;
+}
+
+tfoot {
+  font-weight: 600;
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+}
+
+form {
+  margin: 0;
+  padding: 0;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0 0 4px;
+  font-weight: 600;
+}
+
+figure {
+  margin: 0;
+}
+
+img {
+  width: 100%;
+}
+
+label {
+  display: inline-block;
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  margin: 0;
+  font-family: inherit;
+  line-height: inherit;
+  border-radius: 0;
+  font-size: 100%;
+}
+
+button,
+select {
+  /* 1 */
+  text-transform: none;
+}
+
+.mb-form {
+  label {
+    color: var(--gray-20);
+
+    &:not(:has([type='radio'], [type='checkbox'])) {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+
+    input:not(
+        [type='submit'],
+        [type='range'],
+        [type='radio'],
+        [type='image'],
+        [type='hidden'],
+        [type='file'],
+        [type='color'],
+        [type='checkbox'],
+        [type='button']
+      ),
+    select,
+    textarea {
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    ~ :is(
+        input:not(
+            [type='submit'],
+            [type='range'],
+            [type='radio'],
+            [type='image'],
+            [type='hidden'],
+            [type='file'],
+            [type='color'],
+            [type='checkbox'],
+            [type='button']
+          ),
+        select,
+        textarea
+      ) {
+      margin-top: 3px;
+    }
+  }
+
+  input:is([type='radio'], [type='checkbox']) + label {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  input:not(
+      [type='submit'],
+      [type='range'],
+      [type='radio'],
+      [type='image'],
+      [type='hidden'],
+      [type='file'],
+      [type='color'],
+      [type='checkbox'],
+      [type='button']
+    ),
+  select,
+  textarea {
+    height: 44px;
+    padding: 9.6px;
+    line-height: 1.4;
+    border: 1px solid var(--gray-55);
+    border-radius: var(--radius);
+    display: block;
+    background: none;
+    background-color: #fff;
+    transition: var(--easeout-15);
+  }
+
+  :where(
+      input:not(
+          [type='submit'],
+          [type='range'],
+          [type='radio'],
+          [type='image'],
+          [type='hidden'],
+          [type='file'],
+          [type='color'],
+          [type='checkbox'],
+          [type='button']
+        ),
+      select,
+      textarea
+    ) {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  label:has([type='radio'], [type='checkbox']) {
+    display: inline-flex;
+    column-gap: 4px;
+    align-items: baseline;
+
+    input {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    &:has(input:disabled, input:disabled:hover) {
+      cursor: not-allowed;
+      color: var(--gray-40);
+    }
+
+    &:has(input):hover {
+      color: #000;
+    }
+  }
+}
+
+.mb-table {
+  line-height: 1.2;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  caption {
+    text-align: left;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid var(--gray-80);
+    padding: 12px 24px 12px 8px;
+  }
+
+  thead th {
+    border-bottom-width: 2px;
+  }
+
+  tfoot tr {
+    &:first-of-type > th {
+      border-top: 1px solid var(--gray-80);
+    }
+
+    &:last-of-type > th {
+      border-bottom-width: 2px;
+    }
+  }
+
+  thead th:last-of-type,
+  td:last-of-type {
+    padding-right: 8px;
+  }
+}
+
+/* sticky headers */
+
+.mb-table__sticky-top thead,
+.mb-table__sticky-left thead th:first-of-type,
+.mb-table__sticky-left tbody th,
+.mb-table__sticky-left tfoot th:first-of-type {
+  background: hsl(0, 0%, 100%);
+  position: sticky;
+  background-clip: padding-box;
+}
+
+/* prevents the first-of-type inside multi-row headings from sticking */
+.mb-table__sticky-top thead:has([rowspan]) th:not([colspan], [rowspan]) {
+  position: revert;
+}
+
+.mb-table__sticky-top thead {
+  top: 0;
+  z-index: 1;
+}
+
+.mb-table__sticky-left thead th:first-of-type,
+.mb-table__sticky-left tbody th,
+.mb-table__sticky-left tfoot th:first-of-type {
+  left: 0;
+}
+
+.scrollshade-h {
+  background-image: linear-gradient(
+      to right,
+      hsl(0, 0%, 100%) 0.25rem,
+      hsla(0, 0%, 100%, 0)
+    ),
+    linear-gradient(to right, hsla(0, 0%, 100%, 0), hsl(0, 0%, 100%)),
+    linear-gradient(to right, hsla(0, 0%, 75%, 0.5), hsla(0, 0%, 100%, 0)),
+    linear-gradient(to left, hsla(0, 0%, 75%, 0.5), hsla(0, 0%, 100%, 0));
+  background-position: 0 center, 100.1% center, 0 center, 100% center;
+  background-repeat: no-repeat;
+  background-color: hsl(0, 0%, 100%);
+  background-size: 20% 100%, 20% 100%, 0.25rem 100%, 0.25rem 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
+.of-auto {
+  overflow: auto;
+}
+
+.tr {
+  text-align: right;
+}
+
+.ws-nowrap {
+  white-space: nowrap;
+}
+
+.w100p {
+  width: 100%;
+}
+
+.w6r {
+  width: 6rem;
+}

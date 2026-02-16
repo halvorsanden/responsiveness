@@ -1,0 +1,97 @@
+body {
+  margin: 1.5rem; /* Resizes with font size, which can be a problem if the content gets squished */
+  max-width: 92rem;
+}
+
+section {
+  margin-bottom: 1.5rem;
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem; /* gap rids us of the spacing hacks between elements */
+
+  > div {
+    flex: 1 0 100%;
+    background-color: var(--green-lighter);
+    padding: 1rem;
+
+    &:nth-child(-n + 2) {
+      background-color: var(--red-lighter);
+    }
+  }
+}
+
+.form {
+  fieldset {
+    padding: 0 1rem 1rem;
+  }
+}
+
+.checkboxes {
+  display: flex;
+  flex-flow: row wrap;
+
+  > label {
+    margin-right: 1rem;
+  }
+}
+
+.mb-table {
+  font-size: 0.875rem;
+}
+
+@media (min-width: 42em) { /* Triggers at screen/viewport size relative to font size */
+  body {
+    margin: 4rem;
+  }
+
+  section {
+    margin-bottom: 4rem;
+  }
+
+  .info > div {
+    flex: 1 0 45%; /* Always the same, uses flex without using flex */
+  }
+
+  .form {
+    display: flex;
+    flex-wrap: wrap;
+
+    fieldset {
+      flex: 0 0 45%;
+    }
+  }
+}
+
+@media (min-width: 75em) {
+  body {
+    margin-left: 7.5rem;
+    margin-right: 7.5rem;
+  }
+
+  section {
+    margin-bottom: 7.5rem;
+  }
+
+  .info {
+    flex-wrap: nowrap;
+
+    > div {
+      flex: 1 0 20%;
+    }
+  }
+
+  .form {
+    flex-wrap: nowrap;
+
+    fieldset {
+      flex: 0 0 20%;
+    }
+  }
+
+  .mb-table {
+    font-size: 1rem;
+  }
+}

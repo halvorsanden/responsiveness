@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" href="vars.css" />
+    <link rel="stylesheet" type="text/css" href="3style.css" />
+    <link rel="stylesheet" type="text/css" href="3layout.css" />
+    <title>Responsiveness 3</title>
+  </head>
+  <body>
+    <h1>Various units</h1>
+    <p>
+      Uses rem, em, px and viewport units. Percentages and breakpoints have been
+      switched with wrap and rem. This uses more of the flex property. Sizing is
+      more relative to the font size, and instead of targeting specific screen
+      sizes with media queries, we use any current screen size in calulations.
+      Selected spacing change with the screen size, but not with the font size.
+    </p>
+    <section>
+      <h2>Examples</h2>
+      <div class="info">
+        <div>
+          <p>
+            Interfaces made for screens are made one case at a time. Mobile,
+            desktop, something in between. Every non-screen interaction type
+            gets the same treatment. For every case, extra code is written,
+            added on top. If media queries are defined using pixels, and columns
+            in percentages, the pages don’t zoom or scale without breaking. The
+            use cases can no longer be covered by the 1:1 approach.
+          </p>
+        </div>
+        <div>
+          <figure>
+            <img
+              src="picture 1.png"
+              width="300"
+              alt="Three sets of boxes connected to a similar set indicating a 1:1 relation between CSS and screen size."
+            />
+            <figcaption>Case by case CSS</figcaption>
+          </figure>
+        </div>
+        <div>
+          <p>
+            Programming a lot of different means of interaction once. The first
+            step is to have a good structure that can become dynamic. A main
+            difference is that we don’t target things – like screen sizes – but
+            use their properties in calculations. We program behaviour instead
+            of defining set states. This gives us less code, which is
+            predictable and easier to work with. Breakpoints are still OK, but
+            they are not our main approach.
+          </p>
+        </div>
+        <div>
+          <figure>
+            <img
+              src="picture 2.png"
+              width="300"
+              alt="A myriad of boxes and symbols pointing to the word 'CSS' which spreads out, indicating that one CSS can support many different use cases."
+            />
+            <figcaption>One CSS</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <form class="mb-form form">
+        <fieldset>
+          <legend>Personal data</legend>
+          <label class="w100p">Name<input type="text" /></label>
+          <label class="w6r">Height<input type="text" /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Allergies</legend>
+          <div class="checkboxes">
+            <label
+              ><input type="checkbox" name="allergies" value="cat" />Cats</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                name="allergies"
+                value="ham"
+              />Hamsters</label
+            >
+            <label
+              ><input type="checkbox" name="allergies" value="bad" />Bad
+              vibes</label
+            >
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <section class="scrollshade-h of-auto">
+      <table class="mb-table mb-table__sticky-top mb-table__sticky-left">
+        <caption>
+          Table of sorts
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" aria-label="Row titles"></th>
+            <th scope="col">Shipment</th>
+            <th scope="col" class="minw9r ws-nowrap">Recipient</th>
+            <th scope="col">Created</th>
+            <th scope="col">Updated</th>
+            <th scope="col">Order</th>
+            <th scope="col">Plant</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="tr">Price</th>
+            <th scope="col">Sent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="ws-nowrap">Amec Steel</th>
+            <td><a href="#">987654321</a></td>
+            <td>Acme Industries</td>
+            <td>14.07.2022 12:56</td>
+            <td>14.07.2022 13:41</td>
+            <td><a href="#">0098765432122</a></td>
+            <td>BOB</td>
+            <td>Arrived</td>
+            <td class="tr ws-nowrap">NOK 198 765,00</td>
+            <td></td>
+          </tr>
+          <tr>
+            <th scope="row" class="ws-nowrap">Fine Fries AS</th>
+            <td><a href="#">123456789</a></td>
+            <td>Burgers and Beauty as</td>
+            <td>26.06.2022 14:12</td>
+            <td>28.06.2022 11:27</td>
+            <td><a href="#">0012345678943</a></td>
+            <td>BOB</td>
+            <td>Delivered</td>
+            <td class="tr ws-nowrap">NOK 666,00</td>
+            <td>28.06.2022 14:18</td>
+          </tr>
+          <tr>
+            <th scope="row" class="ws-nowrap">MomCorp</th>
+            <td><a href="#">456789123</a></td>
+            <td>Rich Industries</td>
+            <td>02.05.2022 11:38</td>
+            <td>03.05.2022 15:33</td>
+            <td><a href="#">0145678912377</a></td>
+            <td>BOB</td>
+            <td>Delivered</td>
+            <td class="tr ws-nowrap">NOK 37,00</td>
+            <td>06.05.2022 09:44</td>
+          </tr>
+          <tr>
+            <th scope="row" class="ws-nowrap">Wayne Enterprises</th>
+            <td><a href="#">876543219</a></td>
+            <td>Stark Industries</td>
+            <td>28.04.2022 10:08</td>
+            <td>29.04.2022 14:32</td>
+            <td><a href="#">0037123345567</a></td>
+            <td>BOB</td>
+            <td>Delivered</td>
+            <td class="tr ws-nowrap">NOK 97,00</td>
+            <td>29.04.2022 12:14</td>
+          </tr>
+          <tr>
+            <th scope="row" class="ws-nowrap">Virtucon</th>
+            <td><a href="#">765432198</a></td>
+            <td>Gringotts</td>
+            <td>16.04.2022 09:18</td>
+            <td>18.04.2022 15:41</td>
+            <td><a href="#">0037987567543</a></td>
+            <td>BOB</td>
+            <td>Delivered</td>
+            <td class="tr ws-nowrap">NOK 804,00</td>
+            <td>18.04.2022 10:12</td>
+          </tr>
+          <tr>
+            <th scope="row" class="ws-nowrap">Oscorp</th>
+            <td><a href="#">654321098</a></td>
+            <td>Wayne Enterprises</td>
+            <td>29.03.2022 11:38</td>
+            <td>30.03.2022 15:33</td>
+            <td><a href="#">0037987567345</a></td>
+            <td>BOB</td>
+            <td>Delivered</td>
+            <td class="tr ws-nowrap">NOK 543,00</td>
+            <td>31.03.2022 10:54</td>
+          </tr>
+          <tr>
+            <th scope="row" class="ws-nowrap">Frobozz Magic Co.</th>
+            <td><a href="#">543210987</a></td>
+            <td>Spacely Space Sprockets</td>
+            <td>27.02.2022 13:35</td>
+            <td>28.02.2022 15:28</td>
+            <td><a href="#">0037234456234</a></td>
+            <td>BOB</td>
+            <td>Delivered</td>
+            <td class="tr ws-nowrap">NOK 76,00</td>
+            <td>28.02.2022 10:06</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <a href="./1.html">1</a>
+      <a href="./2.html">2</a>
+      <a href="./3.html">3</a>
+      <a href="./4.html">4</a>
+      <a href="./5.html">5</a>
+      <a href="https://www.mybring.com/design-system/">MDS</a>
+    </section>
+  </body>
+</html>

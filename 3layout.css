@@ -1,0 +1,50 @@
+body {
+  margin: min(64px, 5vw) min(120px, 8vw); /* Returns the smallest value. Relative to screen width until it reaches the static value, doesn’t grow or shrink with font size. Very useful for (horizontal) outer margins */
+  max-width: 92rem;
+}
+
+section {
+  margin-bottom: min(120px, 12dvh);
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: min(24px, 3vw);
+
+  > div {
+    flex: 1 0 18rem; /* A basis size for when it will wrap */
+    max-width: 24rem;
+    padding: min(16px, 4vw);
+    background-color: var(--green-lighter);
+
+    &:nth-child(-n + 2) {
+      background-color: var(--red-lighter);
+    }
+  }
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: min(24px, 3vmin);
+
+  fieldset {
+    flex: 1 0 18rem;
+    max-width: 24rem;
+  }
+}
+
+.checkboxes {
+  display: flex;
+  flex-flow: row wrap;
+
+  > label {
+    margin-right: 1rem;
+  }
+}
+
+.mb-table {
+  font-size: clamp(0.875rem, 0.8rem + 0.15vw, 1rem);
+  /* Calculated relative to the user’s font-size and the screen width, but always within the two clamp values */
+}

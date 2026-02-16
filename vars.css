@@ -1,0 +1,14 @@
+:root {
+  --gray-80: hsl(0, 0%, 80%);
+  --gray-60: hsl(0, 0%, 60%);
+  --gray-55: hsl(0, 0%, 55%);
+  --gray-40: hsl(0, 0%, 40%);
+  --gray-20: hsl(0, 0%, 20%);
+  --green-lighter: hsl(86, 47%, 94%);
+  --red-lighter: oklch(0.9598 0.0163 21.11);
+  --blue-link: hsl(210, 100%, 40%);
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Ubuntu, 'Helvetica Neue', Arial, sans-serif;
+  --easeout-15: 0.15s ease-out;
+  --radius: 4px;
+}

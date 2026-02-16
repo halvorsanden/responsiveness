@@ -1,0 +1,115 @@
+body {
+  margin: 24px;
+  max-width: 1500px; /* Fixed, regardless of font size */
+}
+
+section {
+  margin-bottom: 24px;
+}
+
+.info {
+  > div {
+    background-color: var(--green-lighter);
+    padding: 16px;
+
+    &:nth-child(-n + 2) {
+      background-color: var(--red-lighter);
+    }
+
+    &:not(:last-child) {
+      margin-bottom: 24px;
+    }
+  }
+}
+
+.form {
+  fieldset {
+    padding: 0 8px 8px;
+    margin-bottom: 24px;
+  }
+}
+
+.checkboxes {
+  display: flex;
+  flex-flow: row wrap;
+
+  > label {
+    margin-right: 16px;
+  }
+}
+
+.mb-table {
+  font-size: 14px;
+}
+
+@media (min-width: 700px) { /* Triggers at given screen/viewport size, remains static regardless of font size */
+  body {
+    margin: 64px;
+  }
+
+  section {
+    margin-bottom: 64px;
+  }
+
+  .info {
+    display: flex;
+    flex-wrap: wrap;
+
+    > div {
+      flex: 1 0 45%;
+
+      &:nth-last-child(2) {
+        margin-bottom: 0;
+      }
+
+      &:nth-child(odd) {
+        margin-right: 24px;
+      }
+    }
+  }
+
+  .form {
+    display: flex;
+    flex-wrap: wrap;
+
+    fieldset {
+      flex: 0 0 45%;
+    }
+  }
+}
+
+@media (min-width: 1200px) {
+  body {
+    margin-left: 120px;
+    margin-right: 120px;
+  }
+
+  section {
+    margin-bottom: 120px;
+  }
+
+  .info {
+    flex-wrap: nowrap;
+
+    > div {
+      flex: 1 0 20%;
+      margin-bottom: 0 !important; /* This is a sign we should reconsider our approach */
+
+      &:not(:last-child) {
+        margin-right: 24px;
+      }
+    }
+  }
+
+  .form {
+    flex-wrap: nowrap;
+
+    fieldset {
+      flex: 0 0 20%;
+    }
+  }
+
+  .mb-table {
+    font-size: 16px;
+  }
+}

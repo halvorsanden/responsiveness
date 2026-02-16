@@ -1,0 +1,31 @@
+body {
+  margin: min(64px, 5vw) min(120px, 8vw);
+  max-width: 92rem;
+}
+
+section {
+  margin-bottom: min(120px, 12dvh);
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 36rem), 0.7fr));
+  gap: min(24px, 3vw);
+
+  > div {
+    padding: min(16px, 4vw);
+    background-color: var(--green-lighter);
+    display: flex;
+    flex-flow: row wrap;
+    gap: min(24px, 3vw);
+
+    > * {
+      flex: 1 1 16rem;
+      mix-blend-mode: multiply;
+    }
+
+    &:first-child {
+      background-color: var(--red-lighter);
+    }
+  }
+}
